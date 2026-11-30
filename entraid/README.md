@@ -25,6 +25,14 @@ Malene, skriptene og forklaringen av modellen står i skillen `lmr-entraid`
 Fasiten dekker både LMR og Grossiststatistikken fordi app-registreringene henger sammen på tvers
 av tjenester: en kant mellom to tjenester er én endring, og den skal være én PR.
 
+## Forutsetninger
+
+Skriptene kjøres i Git Bash og krever:
+
+- `az`, logget inn og satt til FHI-tenanten (`az account set --subscription FHI-LMR-Dev`)
+- `jq` (på Windows: `winget install jqlang.jq`). jq på Windows skriver CRLF, og skriptene kaller den
+  derfor med `-b`. Se «`jq` på Windows skriver CRLF» i skillens `FELLER.md`.
+
 ## Hvorfor samlet her, og ikke i hver tjeneste
 
 En m2m-kant endrer kallerens `.Client.Machine`, mens app-rollen den peker på tilhører callee. Med

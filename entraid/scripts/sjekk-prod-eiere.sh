@@ -26,6 +26,10 @@
 #
 set -uo pipefail
 
+# jq.exe på Windows skriver CRLF uten -b. Det gir falske avvik mot baselinene og ID-er med \r
+# på slutten. -b virker bare på Windows; andre jq-versjoner kalles som før.
+if command jq -b -n 1 >/dev/null 2>&1; then jq() { command jq -b "$@"; }; fi
+
 KARI="b53747d8-b2a0-4297-b430-5bfb3919f4bd"
 KRISTINE="af7e2f5c-58c1-4a7d-b675-d9a312bb431e"
 SERTIFIKATFORNYELSE_PROD="950fcb91-93df-4a70-a150-3e7458cf6d8a"

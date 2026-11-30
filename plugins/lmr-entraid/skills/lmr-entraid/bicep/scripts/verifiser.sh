@@ -23,6 +23,10 @@
 #
 set -uo pipefail
 
+# jq.exe på Windows skriver CRLF uten -b. Det gir falske avvik mot baselinene og ID-er med \r
+# på slutten. -b virker bare på Windows; andre jq-versjoner kalles som før.
+if command jq -b -n 1 >/dev/null 2>&1; then jq() { command jq -b "$@"; }; fi
+
 FHI_TENANT="54475f80-1baa-4ea9-9185-c0de5cc603fe"
 GRAPH="https://graph.microsoft.com/v1.0"
 
@@ -111,7 +115,8 @@ fi
 
 [ -f "$baseline" ] || feil "baseline-fila '$baseline' finnes ikke."
 
-if diff -u "$baseline" "$tmp" > "$tmpdiff"; then
+# --strip-trailing-cr: baselinen har CRLF på disk når git står med core.autocrlf=true.
+if diff -u --strip-trailing-cr "$baseline" "$tmp" > "$tmpdiff"; then
   echo "OK: ingen avvik mellom Entra og baseline for '${unikt_navn}'."
   exit 0
 else

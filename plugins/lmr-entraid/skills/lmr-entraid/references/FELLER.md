@@ -103,6 +103,21 @@ Alle skriptene i `bicep/scripts/` og `entraid/scripts/` sperrer for dette.
 Ikke-ASCII forsvinner stille fra `az`-output. Skal du verifisere norsk tekst (beskrivelser,
 visningsnavn), gjør det utenom `az`.
 
+### `jq` på Windows skriver CRLF
+
+`jq.exe` fra winget eller Chocolatey er et vanlig Windows-program og avslutter hver linje med CRLF.
+Uten mottiltak går to ting galt:
+
+- Sammenligningen mot baselinen melder avvik selv om innholdet er identisk. Om det skjer, avhenger av
+  git: med `core.autocrlf=true` står baselinene med CRLF på disk og stemmer tilfeldigvis, med `false`
+  eller `input` står de med LF og avviker.
+- ID-er fra `jq -r` kan få `\r` på slutten, og havner da i Graph-URL-ene.
+
+Skriptene i `bicep/scripts/` og `entraid/scripts/` kaller derfor jq med `-b` der den støttes, og
+`verifiser.sh` sammenligner med `diff --strip-trailing-cr`. Gjør det samme i egne skript som bruker jq.
+Stopper et skript med «Entra stemmer ikke med baselinen» og diffen viser hele fila, er det dette:
+ikke gå rundt sjekken, men oppdater pluginen og `main` i Fhi.Lmr.AI.
+
 ## Bicep-spesifikt
 
 ### `BCP079` — `identifierUris` kan ikke referere egen `appId`

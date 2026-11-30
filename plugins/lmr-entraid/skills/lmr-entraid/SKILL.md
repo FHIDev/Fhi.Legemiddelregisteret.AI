@@ -40,6 +40,10 @@ Pluginen inneholder ekte, kjørbare filer, ikke bare pseudokode. De ligger under
 "${CLAUDE_PLUGIN_ROOT}/skills/lmr-entraid/bicep/scripts/verifiser.sh" fhi-lmr-mintjeneste-api-test
 ```
 
+Skriptene krever **Git Bash**, **`az`** logget inn i FHI-tenanten og **`jq`** (på Windows:
+`winget install jqlang.jq`). jq på Windows skriver CRLF. Skriptene håndterer det, se «`jq` på
+Windows skriver CRLF» i [FELLER.md](./references/FELLER.md).
+
 ### ⚠️ Bicep-malene må kopieres UT før bruk
 
 `.bicepparam` er konfigurasjon for én bestemt tjeneste — ekte app-IDer, sertifikat-base64,
