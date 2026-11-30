@@ -28,6 +28,12 @@
     "5a97c6da-0282-47e1-ab1b-779a656ad988",
     "b53747d8-b2a0-4297-b430-5bfb3919f4bd"
   ],
-  "appRoleAssignedTo": [],
+  "appRoleAssignedTo": [
+    {
+      "appRoleId": "dab6461f-9c64-486c-98fb-56fa0acb8b2a",
+      "principalId": "9ec0cbca-7f0a-4eff-be13-ff6ff068c6ab",
+      "principalType": "ServicePrincipal"
+    }
+  ],
   "appRoleAssignments": []
 }
