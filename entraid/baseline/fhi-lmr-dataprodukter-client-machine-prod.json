@@ -16,6 +16,15 @@
   ],
   "requiredResourceAccess": [
     {
+      "resourceAppId": "333ad4ad-962e-467e-96bc-6ceb62e19f96",
+      "resourceAccess": [
+        {
+          "id": "dab6461f-9c64-486c-98fb-56fa0acb8b2a",
+          "type": "Role"
+        }
+      ]
+    },
+    {
       "resourceAppId": "357a96ac-b76f-4abf-b210-f0289f2f72de",
       "resourceAccess": [
         {
@@ -74,6 +83,10 @@
     }
   ],
   "appRoleAssignments": [
+    {
+      "appRoleId": "dab6461f-9c64-486c-98fb-56fa0acb8b2a",
+      "resourceId": "878faa32-6be2-44dd-8e4d-eb5009042842"
+    },
     {
       "appRoleId": "e3a9b001-b628-41a1-8197-38c648f5966e",
       "resourceId": "90b4724f-acce-45ba-a49b-326a650b9803"

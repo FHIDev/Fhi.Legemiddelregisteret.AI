@@ -26,6 +26,7 @@
 | prod | Grossiststatistikken.Client.Web | Grossiststatistikken.Api (prod) | `Fhi.Grossiststatistikken.All` | delegert | — |
 | prod | Lmr.Administreringslager.Api | Microsoft Graph | `User.Read` | delegert | — |
 | prod | Lmr.Administreringslager.Client.Machine | Lmr.Grunndata.Api (prod) | `Fhi.Lmr.Grunndata.All` | application | ja |
+| prod | Lmr.Dataprodukter.Client.Machine | Lmr.DataproduktFormidler.Api (prod) | `Fhi.Lmr.DataproduktFormidler.All` | application | ja |
 | prod | Lmr.Dataprodukter.Client.Machine | Lmr.Grunndata.Api (prod) | `Fhi.Lmr.Grunndata.All` | application | ja |
 | prod | Lmr.Dataprodukter.Client.Machine | Lmr.Pasientregister.Api (prod) | `Fhi.Lmr.Pasientregister.All` | application | ja |
 | prod | Lmr.Dataprodukter.Client.Machine | Lmr.Rekvirentregister.Api (prod) | `Fhi.Lmr.Rekvirentregister.All` | application | ja |
